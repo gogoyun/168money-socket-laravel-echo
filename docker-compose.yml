@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"  # Laravel 應用
+      - "8080:8080"  # Reverb WebSocket 伺服器
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - BROADCAST_CONNECTION=reverb
+      - REVERB_APP_ID=973390
+      - REVERB_APP_KEY=f7gha4mv2juuajhadpxv
+      - REVERB_APP_SECRET=ewa1nomc61wcrcetc4ex
+      - REVERB_HOST=0.0.0.0
+      - REVERB_PORT=8080
+      - REVERB_SCHEME=http
+    volumes:
+      - .:/var/www
+      - ./storage:/var/www/storage
+    networks:
+      - app-network
+
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
